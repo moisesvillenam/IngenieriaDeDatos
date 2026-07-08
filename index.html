@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingeniería de Datos - Web Stack</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="presentation-container">
+    
+    <section class="slide active">
+        <div class="hero">
+            <div class="glow-icon"><i class="fas fa-layer-group"></i></div>
+            <h1>Arquitectura Front-End</h1>
+            <h2>HTML, CSS y JavaScript</h2>
+            <p>Aplicado a Interfaces de Datos</p>
+            <button class="start-btn" onclick="moveSlide(1)">Iniciar Presentación <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <section class="slide">
+        <div class="split-layout">
+            <div class="theory-side">
+                <h2><i class="fab fa-html5"></i> 1. HTML</h2>
+                <p class="subtitle">Estructura semántica de la interfaz.</p>
+                <ul class="concept-list">
+                    <li><strong>Syntax:</strong> Uso estricto de etiquetas <code>&lt;tag&gt;</code>.</li>
+                    <li><strong>DIV:</strong> Contenedores estructurales (cajas invisibles).</li>
+                    <li><strong>Lists:</strong> Agrupación de métricas o enlaces (ul/li).</li>
+                    <li><strong>Forms:</strong> Entradas de texto, selectores y controles.</li>
+                    <li><strong>Buttons:</strong> Disparadores de acciones para el usuario.</li>
+                    <li><strong>Iframes:</strong> Incrustación de reportes o gráficas externas.</li>
+                </ul>
+            </div>
+            
+            <div class="demo-side">
+                <div class="glass-panel">
+                    <h3><i class="fas fa-database"></i> Demo: Formulario de Ingesta (HTML Real)</h3>
+                    <form id="ingestaForm" class="real-form" onsubmit="event.preventDefault(); alert('¡Datos simulados enviados!');">
+                        <label>Nombre del Dataset:</label>
+                        <input type="text" placeholder="Ej. Ventas_Q3" required>
+                        
+                        <label>Variables a procesar (Lists):</label>
+                        <ul class="checkbox-list">
+                            <li><input type="checkbox"> ID_Transaccion</li>
+                            <li><input type="checkbox"> Monto_Total</li>
+                            <li><input type="checkbox"> Fecha_Hora</li>
+                        </ul>
+
+                        <button type="submit" class="action-btn"><i class="fas fa-upload"></i> Subir Datos (Button)</button>
+                    </form>
+                    
+                    <h4 style="margin-top:20px; font-size:12px; color:#aaa;">Iframe: Dashboard Embebido</h4>
+                    <iframe src="https://example.com" class="mini-iframe" title="Dashboard Externo"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <div class="split-layout">
+            <div class="theory-side">
+                <h2><i class="fab fa-css3-alt"></i> 2. CSS</h2>
+                <p class="subtitle">Diseño visual y "Box Model".</p>
+                <ul class="concept-list">
+                    <li><strong>Syntax & Selectors:</strong> Apuntar a clases (<code>.card</code>) o IDs (<code>#metric</code>) para estilizarlos.</li>
+                    <li><strong>Colors & Fonts:</strong> Paletas hex y tipografías (como Inter).</li>
+                    <li><strong>Icons:</strong> Gráficos vectoriales (FontAwesome).</li>
+                    <li><strong>Borders:</strong> Límites de los elementos (sólidos, redondeados).</li>
+                    <li><strong>Padding:</strong> Espacio <em>interno</em> (respiro del contenido).</li>
+                    <li><strong>Margins:</strong> Espacio <em>externo</em> (distancia entre elementos).</li>
+                </ul>
+            </div>
+            
+            <div class="demo-side">
+                <div class="glass-panel">
+                    <h3><i class="fas fa-paint-roller"></i> Demo: Estilizado de KPI Card</h3>
+                    
+                    <div id="kpiCard" class="kpi-card">
+                        <i class="fas fa-chart-line kpi-icon"></i>
+                        <div class="kpi-data">
+                            <h4>Tasa de Conversión</h4>
+                            <span class="kpi-value">24.8%</span>
+                        </div>
+                    </div>
+
+                    <div class="css-controls">
+                        <label>Color de Fondo (Colors): <input type="color" id="bgColor" value="#2a2d3e" onchange="updateCSS()"></label>
+                        <label>Borde Redondeado (Borders): <input type="range" id="bRadius" min="0" max="50" value="15" oninput="updateCSS()"></label>
+                        <label>Espacio Interno (Padding): <input type="range" id="padSize" min="10" max="50" value="20" oninput="updateCSS()"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide">
+        <div class="split-layout">
+            <div class="theory-side">
+                <h2><i class="fab fa-js"></i> 3. JavaScript</h2>
+                <p class="subtitle">Lógica de negocio y dinamismo.</p>
+                <ul class="concept-list">
+                    <li><strong>Syntax & Strings:</strong> Variables (<code>let</code>, <code>const</code>) y texto.</li>
+                    <li><strong>Objects & Arrays:</strong> Estructuras para almacenar datasets en memoria (JSON).</li>
+                    <li><strong>Functions:</strong> Algoritmos reutilizables para transformar datos.</li>
+                    <li><strong>DOM:</strong> Manipulación de la interfaz leyendo o escribiendo en el HTML.</li>
+                    <li><strong>Events:</strong> Ejecutar código cuando el usuario interactúa (clicks, inputs).</li>
+                </ul>
+            </div>
+            
+            <div class="demo-side">
+                <div class="glass-panel">
+                    <h3><i class="fas fa-filter"></i> Demo: Motor de Filtrado (JS)</h3>
+                    <p style="font-size: 13px; color: #aaa;">Simulación de un <em>Array de Objetos</em> renderizado en el <em>DOM</em>.</p>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Filtrar modelo (String)...">
+                        <button onclick="filtrarDatos()" class="action-btn">Filtrar (Event)</button>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>ID</th><th>Modelo Algorítmico</th><th>Precisión</th></tr>
+                        </thead>
+                        <tbody id="tablaCuerpo">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="nav-bar">
+        <button onclick="moveSlide(-1)" class="nav-circle"><i class="fas fa-chevron-left"></i></button>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <button onclick="moveSlide(1)" class="nav-circle"><i class="fas fa-chevron-right"></i></button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
